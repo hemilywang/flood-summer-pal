@@ -1,0 +1,1176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>少年铠甲·防汛小卫士 — 5天夏校PBL项目</title>
+<meta name="description" content="基于少年铠甲家校社共育防灾减灾计划，为K12夏校设计的5天防汛抗洪PBL项目。融合地理、工程、科学与数学，培养灾害应对能力。">
+<meta name="course-id" content="flood-summer-pbl">
+<meta name="course-title" content="少年铠甲·防汛小卫士 — 5天夏校PBL项目">
+<meta name="course-subject" content="integrated-science">
+<meta name="course-grade" content="小学3-6年级">
+<meta name="course-prereqs" content="ext-disaster-safety-pbl">
+<meta name="course-next" content="ext-disaster-earthquake-pbl">
+<meta name="course-version" content="1.0.0">
+<meta name="teachany-version" content="7.14.0">
+<meta name="teachany-node" content="ext-disaster-flood-pbl-summer">
+<meta name="teachany-subject" content="integrated-science">
+<meta name="teachany-grade" content="455">
+<meta name="teachany-stage" content="elementary">
+<meta name="teachany-domain" content="安全与防灾">
+<meta name="teachany-prerequisites" content="防灾减灾基础认知">
+<meta name="teachany-lesson-type" content="inquiry-project">
+<meta name="teachany-free-mode" content="true">
+<meta name="teachany-template-version" content="2.0">
+<style>
+:root {
+  --bg: #07111f; --bg-subtle: #0b1628; --panel: #101d32; --card: #14233a; --card-elevated: #1a2d4a;
+  --line: #25415f; --line-subtle: rgba(148,163,184,0.12); --text: #eef6ff; --text-secondary: #c8d8ea;
+  --muted: #9fb4cc; --brand: #38bdf8; --brand-soft: rgba(56,189,248,0.12); --brand-2: #a78bfa;
+  --brand-2-soft: rgba(167,139,250,0.12); --accent: #34d399; --accent-soft: rgba(52,211,153,0.1);
+  --ok: #22c55e; --warn: #f59e0b; --danger: #ef4444; --safe-top: env(safe-area-inset-top);
+  --safe-bottom: env(safe-area-inset-bottom); --page-padding: 24px; --card-radius: 20px; --card-radius-sm: 14px;
+  --slide-height: 100vh; --slide-height-fallback: 100dvh; --toolbar-height: 56px; --sidenav-width: 48px;
+}
+* { box-sizing:border-box; }
+html,body { margin:0; max-width:100%; overflow-x:hidden; }
+body { padding-top:var(--safe-top); background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Source Han Sans SC",system-ui,sans-serif; line-height:1.75; font-size:16px; }
+a { color:var(--brand); text-decoration:none; }
+button,a,input,select,textarea { min-height:44px; }
+img,video,canvas,svg { max-width:100%; height:auto; }
+h1,h2,h3,h4 { margin:0; }
+
+.slide-container { scroll-snap-type:y mandatory; overflow-y:auto; height:var(--slide-height-fallback,var(--slide-height)); scroll-behavior:smooth; -webkit-overflow-scrolling:touch; }
+body:not(.play-mode) .slide-container { scroll-snap-type:y proximity; }
+body.play-mode .slide-container { scroll-snap-type:y mandatory; overflow:hidden; }
+.slide-page { min-height:var(--slide-height-fallback,var(--slide-height)); scroll-snap-align:start; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:var(--page-padding); padding-bottom:calc(var(--page-padding) + var(--toolbar-height)); position:relative; overflow:hidden; }
+.slide-page .slide-inner { max-width:880px; width:100%; position:relative; z-index:2; margin:0 auto; }
+.slide-page .slide-inner > * { width:100%; box-sizing:border-box; }
+
+.slide-page[data-page-type="cover"] { background:radial-gradient(ellipse at 20% 20%, rgba(56,189,248,0.15), transparent 50%), radial-gradient(ellipse at 80% 80%, rgba(167,139,250,0.12), transparent 50%), radial-gradient(ellipse at 50% 50%, rgba(52,211,153,0.06), transparent 60%); text-align:center; }
+.slide-page[data-page-type="cover"] h1 { font-size:clamp(28px,6vw,48px); line-height:1.15; background:linear-gradient(135deg,var(--text) 0%,var(--brand) 50%,var(--brand-2) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:16px; }
+.slide-page[data-page-type="cover"] .subtitle { color:var(--text-secondary); font-size:clamp(15px,3vw,20px); max-width:680px; margin:0 auto; }
+.slide-page[data-page-type="objectives"] { background:radial-gradient(circle at 0% 100%, rgba(52,211,153,0.1), transparent 40%), radial-gradient(circle at 100% 0%, rgba(56,189,248,0.08), transparent 40%); }
+.slide-page[data-page-type="concept"] { background:radial-gradient(circle at 30% 20%, rgba(56,189,248,0.08), transparent 35%), radial-gradient(circle at 70% 80%, rgba(167,139,250,0.06), transparent 35%); }
+.slide-page[data-page-type="interactive"] { background:radial-gradient(circle at 50% 0%, rgba(52,211,153,0.1), transparent 40%), radial-gradient(circle at 80% 100%, rgba(56,189,248,0.06), transparent 35%); }
+.slide-page[data-page-type="quiz"] { background:radial-gradient(circle at 20% 80%, rgba(245,158,11,0.08), transparent 35%), radial-gradient(circle at 80% 20%, rgba(167,139,250,0.06), transparent 35%); }
+.slide-page[data-page-type="summary"] { background:radial-gradient(circle at 50% 50%, rgba(56,189,248,0.1), transparent 45%), radial-gradient(circle at 20% 20%, rgba(52,211,153,0.06), transparent 30%); }
+.slide-page[data-page-type="day-marker"] { background:radial-gradient(ellipse at 20% 50%, rgba(245,158,11,0.12), transparent 50%), radial-gradient(ellipse at 80% 50%, rgba(56,189,248,0.08), transparent 50%); }
+
+.teachany-brand-bar { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 20px; background:rgba(7,17,31,0.88); backdrop-filter:blur(12px); border-bottom:1px solid var(--line-subtle); transition:transform 0.3s ease; }
+body.play-mode .teachany-brand-bar { transform:translateY(-100%); }
+.brand-logo { display:flex; align-items:center; gap:8px; color:#f8fafc; text-decoration:none; font-weight:800; }
+.brand-mark { display:inline-grid; place-items:center; width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#07111f; font-weight:900; font-size:14px; }
+.brand-right { display:flex; align-items:center; gap:12px; font-size:13px; }
+.brand-link { color:var(--muted); transition:color 0.2s; }
+.brand-link:hover { color:var(--text); text-decoration:none; }
+.brand-version { color:#cbd5e1; font-family:ui-monospace,monospace; background:rgba(255,255,255,.06); padding:4px 10px; border-radius:999px; font-size:12px; }
+
+.card { background:linear-gradient(160deg, rgba(20,35,58,0.95), rgba(11,22,40,0.98)); border:1px solid var(--line-subtle); border-radius:var(--card-radius); padding:24px; box-shadow:0 4px 24px rgba(0,0,0,0.2),0 1px 0 rgba(255,255,255,0.03) inset; }
+.card:hover { transform:translateY(-2px); box-shadow:0 8px 32px rgba(0,0,0,0.3),0 1px 0 rgba(255,255,255,0.04) inset; }
+.card-accent { border-top:3px solid; border-image:linear-gradient(90deg,var(--brand),var(--brand-2)) 1; }
+.card-glow { box-shadow:0 4px 24px rgba(0,0,0,0.2),0 0 40px rgba(56,189,248,0.05); }
+.card-sm { padding:18px; border-radius:var(--card-radius-sm); }
+.card-day { border-left:4px solid; }
+.section-header { display:flex; align-items:center; gap:10px; margin-bottom:16px; flex-wrap:wrap; }
+.section-header h2 { font-size:clamp(20px,4vw,26px); font-weight:700; line-height:1.3; }
+.phase-tag { display:inline-flex; align-items:center; gap:6px; color:var(--brand); background:var(--brand-soft); border:1px solid rgba(56,189,248,0.2); border-radius:999px; padding:5px 12px; font-size:12px; font-weight:600; letter-spacing:0.5px; text-transform:uppercase; }
+.phase-tag[data-variant="success"] { color:var(--accent); background:var(--accent-soft); border-color:rgba(52,211,153,0.2); }
+.phase-tag[data-variant="purple"] { color:var(--brand-2); background:var(--brand-2-soft); border-color:rgba(167,139,250,0.2); }
+.phase-tag[data-variant="warn"] { color:var(--warn); background:rgba(245,158,11,0.1); border-color:rgba(245,158,11,0.2); }
+
+.grid { display:grid; grid-template-columns:1fr; gap:12px; width:100%; }
+.grid-2 { grid-template-columns:repeat(2,1fr); }
+.grid-3 { grid-template-columns:repeat(3,1fr); }
+.grid > * { min-width:0; }
+.flex-row { display:flex; gap:12px; margin-top:14px; align-items:center; flex-wrap:wrap; }
+.flex-row .choice { flex:1; min-width:120px; text-align:center; }
+
+.choice { width:100%; text-align:left; border:1px solid rgba(56,189,248,0.18); border-radius:var(--card-radius-sm); background:rgba(56,189,248,0.04); color:var(--text); padding:16px 20px; cursor:pointer; font-size:15px; line-height:1.5; transition:all 0.2s ease; }
+.choice:hover { background:rgba(56,189,248,0.1); border-color:rgba(56,189,248,0.35); transform:translateX(4px); }
+.choice.selected { border-color:var(--brand); background:rgba(56,189,248,0.15); box-shadow:0 0 0 3px rgba(56,189,248,0.12); }
+.choice.correct { border-color:var(--ok); background:rgba(34,197,94,0.12); }
+.choice.wrong { border-color:var(--danger); background:rgba(239,68,68,0.08); }
+
+input,textarea { width:100%; border-radius:12px; border:1px solid var(--line); background:var(--bg-subtle); color:var(--text); padding:14px 16px; font-size:15px; transition:border-color 0.2s,box-shadow 0.2s; }
+input:focus,textarea:focus { outline:none; border-color:var(--brand); box-shadow:0 0 0 3px rgba(56,189,248,0.12); }
+
+.result { padding:16px 20px; border-radius:var(--card-radius-sm); background:rgba(34,197,94,0.08); border:1px solid rgba(34,197,94,0.2); font-size:15px; line-height:1.6; }
+.result.warn { background:rgba(245,158,11,0.08); border-color:rgba(245,158,11,0.2); }
+.result.error { background:rgba(239,68,68,0.08); border-color:rgba(239,68,68,0.2); }
+.canvas-wrap { overflow:auto; background:var(--bg-subtle); border:1px solid var(--line-subtle); border-radius:16px; padding:16px; }
+
+.ta-standard-figure { margin:20px auto; max-width:980px; }
+.ta-standard-figure img { display:block; width:100%; border-radius:16px; border:1px solid var(--line-subtle); }
+.ta-standard-figure figcaption { margin-top:10px; color:var(--muted); font-size:14px; text-align:center; }
+
+.day-marker-content { text-align:center; }
+.day-marker-content .day-num { font-size:clamp(64px,12vw,120px); font-weight:900; line-height:1; background:linear-gradient(135deg,var(--brand),var(--brand-2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.day-marker-content .day-title { font-size:clamp(22px,4vw,32px); font-weight:700; color:var(--text); margin:12px 0; }
+.day-marker-content .day-subtitle { font-size:16px; color:var(--text-secondary); max-width:500px; margin:0 auto; }
+
+.slide-progress-bar { position:fixed; top:0; left:0; height:3px; background:linear-gradient(90deg,var(--brand),var(--brand-2)); z-index:200; transition:width 0.3s ease; border-radius:0 2px 2px 0; }
+.slide-toolbar { position:fixed; bottom:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:center; gap:8px; padding:10px 20px; padding-bottom:calc(10px + var(--safe-bottom)); background:rgba(7,17,31,0.92); backdrop-filter:blur(12px); border-top:1px solid var(--line-subtle); transform:translateY(100%); transition:transform 0.3s ease; }
+body.play-mode .slide-toolbar, body.toolbar-visible .slide-toolbar { transform:translateY(0); }
+.toolbar-btn { display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border:none; border-radius:10px; background:rgba(255,255,255,0.06); color:var(--text); cursor:pointer; transition:all 0.2s; font-size:18px; }
+.toolbar-btn:hover { background:rgba(255,255,255,0.12); }
+.toolbar-btn.active { background:var(--brand-soft); color:var(--brand); }
+.toolbar-btn svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.toolbar-page-info { color:var(--muted); font-size:13px; font-family:ui-monospace,monospace; min-width:60px; text-align:center; }
+.toolbar-progress { flex:1; max-width:200px; height:4px; background:rgba(255,255,255,0.08); border-radius:2px; overflow:hidden; cursor:pointer; }
+.toolbar-progress-fill { height:100%; background:linear-gradient(90deg,var(--brand),var(--brand-2)); border-radius:2px; transition:width 0.3s ease; }
+
+.slide-sidenav { position:fixed; right:12px; top:50%; transform:translateY(-50%); z-index:90; display:flex; flex-direction:column; align-items:flex-end; gap:3px; opacity:0; transition:opacity 0.3s ease; max-height:70vh; overflow-y:auto; scrollbar-width:none; padding:8px 4px; border-radius:12px; background:rgba(7,17,31,0.4); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.06); }
+.slide-sidenav::-webkit-scrollbar { display:none; }
+body.play-mode .slide-sidenav, body.toolbar-visible .slide-sidenav { opacity:1; }
+.sidenav-dot { width:28px; height:4px; border-radius:2px; background:rgba(255,255,255,0.12); border:none; cursor:pointer; transition:all 0.3s cubic-bezier(0.4,0,0.2,1); position:relative; padding:0; flex-shrink:0; }
+.sidenav-dot:hover { background:rgba(56,189,248,0.4); width:36px; }
+.sidenav-dot.active { background:var(--brand); width:36px; height:5px; box-shadow:0 0 10px rgba(56,189,248,0.5); }
+.sidenav-counter { font-size:10px; color:rgba(255,255,255,0.5); text-align:center; padding:4px 0 2px; font-variant-numeric:tabular-nums; letter-spacing:0.5px; width:100%; }
+
+.play-mode-fab { position:fixed; bottom:24px; right:24px; z-index:90; width:48px; height:48px; border-radius:50%; border:none; background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 20px rgba(56,189,248,0.3); transition:all 0.3s ease; }
+.play-mode-fab:hover { transform:scale(1.1); box-shadow:0 6px 28px rgba(56,189,248,0.4); }
+body.play-mode .play-mode-fab { bottom:calc(var(--toolbar-height) + 16px + var(--safe-bottom)); }
+.play-mode-fab svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+.ta-objectives { display:grid; grid-template-columns:1fr; gap:10px; list-style:none; padding:0; }
+.ta-objectives li { display:flex; align-items:flex-start; gap:10px; padding:12px 16px; border-radius:var(--card-radius-sm); background:rgba(56,189,248,0.04); border:1px solid var(--line-subtle); }
+.ta-objectives li::before { content:"✦"; color:var(--brand); font-size:14px; margin-top:2px; flex-shrink:0; }
+
+.timeline { display:flex; flex-direction:column; gap:12px; }
+.timeline-item { display:flex; gap:16px; padding:14px; border-radius:var(--card-radius-sm); background:rgba(56,189,248,0.03); border:1px solid var(--line-subtle); }
+.timeline-time { flex-shrink:0; color:var(--brand); font-weight:700; font-size:14px; min-width:80px; }
+.timeline-content { color:var(--text-secondary); font-size:14px; line-height:1.6; }
+.timeline-content strong { color:var(--text); }
+
+.day-badge { display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border-radius:999px; font-size:13px; font-weight:700; }
+.day-badge.d1 { background:rgba(56,189,248,0.12); color:var(--brand); }
+.day-badge.d2 { background:rgba(167,139,250,0.12); color:var(--brand-2); }
+.day-badge.d3 { background:rgba(52,211,153,0.12); color:var(--accent); }
+.day-badge.d4 { background:rgba(245,158,11,0.12); color:var(--warn); }
+.day-badge.d5 { background:rgba(239,68,68,0.1); color:var(--danger); }
+
+.rubric-table { width:100%; border-collapse:collapse; font-size:14px; }
+.rubric-table th,.rubric-table td { padding:10px 12px; border:1px solid var(--line); text-align:left; }
+.rubric-table th { background:rgba(56,189,248,0.06); color:var(--brand); font-weight:600; }
+.rubric-table td { color:var(--text-secondary); }
+
+.text-gradient { background:linear-gradient(135deg,var(--brand),var(--brand-2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.glass { background:rgba(20,35,58,0.6); backdrop-filter:blur(10px); border:1px solid var(--line-subtle); }
+.animate-in { animation:fadeUp 0.5s ease-out both; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+.stagger-1 { animation-delay:0.1s; }.stagger-2 { animation-delay:0.2s; }.stagger-3 { animation-delay:0.3s; }.stagger-4 { animation-delay:0.4s; }
+
+@media (max-width:768px) {
+  :root { --page-padding:16px; --card-radius:16px; }
+  .slide-page { padding:16px 14px; padding-bottom:calc(16px + var(--toolbar-height)); }
+  .grid-2,.grid-3 { grid-template-columns:1fr !important; }
+  .flex-row { flex-direction:column; }
+  .flex-row .choice { min-width:100%; }
+  .card { padding:18px; }
+  .slide-sidenav { right:6px; gap:2px; padding:6px 3px; }
+  .sidenav-dot { width:22px; height:3px; }
+  .sidenav-dot.active { width:28px; }
+  .brand-name { display:none; }
+  .brand-right { gap:8px; font-size:12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="slide-progress-bar" id="slide-progress-bar" style="width:0%"></div>
+
+<div class="teachany-brand-bar">
+  <a class="brand-logo" href="https://weponusa.github.io/teachany/" aria-label="TeachAny Gallery">
+    <span class="brand-mark">T</span><span class="brand-name">TeachAny</span>
+  </a>
+  <div class="brand-right">
+    <a class="brand-link" href="https://weponusa.github.io/teachany/">Gallery</a>
+    <span class="brand-version">v1.0.0 · skill v7.14.0</span>
+  </div>
+</div>
+
+<div class="slide-container" id="slide-container">
+
+<!-- Page 1: Cover -->
+<section class="slide-page" data-page-type="cover" data-page-index="0" data-tts="hero" data-tsh="封面 - 少年铠甲·防汛小卫士 5天夏校PBL">
+  <div class="slide-inner">
+    <h1>少年铠甲·防汛小卫士</h1>
+    <p class="subtitle">5天夏校PBL项目：设计一个不怕洪水的小镇</p>
+    <figure class="ta-standard-figure" style="margin-top:32px">
+      <img src="./assets/hero-infographic.svg" alt="山城小镇防汛规划示意图" onerror="this.style.background='linear-gradient(135deg,#07111f,#0d1f3c)';this.style.minHeight='300px'">
+      <figcaption>地理 + 工程 + 科学 + 数学 跨界融合 | 基于「少年铠甲」家校社共育防灾减灾计划</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Page 2: Problem Anchor -->
+<section class="slide-page" data-page-type="interactive" data-page-index="1" data-tts="problem-anchor" data-tsh="问题锚点 - 选一个你想解决的防汛问题">
+  <div class="slide-inner">
+    <div class="card card-accent">
+      <div class="section-header">
+        <span class="phase-tag">Problem Anchor</span>
+        <h2>你想为小镇解决哪个防汛难题？</h2>
+      </div>
+      <p style="color:var(--muted);margin:0 0 16px">选一个问题开始你的「防汛小卫士」之旅，接下来的5天会围绕它展开。</p>
+      <div class="grid">
+        <button class="choice animate-in stagger-1" data-anchor-choice="为什么山城重庆特别容易发洪水？">
+          🌊 为什么山城重庆特别容易发洪水？
+        </button>
+        <button class="choice animate-in stagger-2" data-anchor-choice="怎样的建筑才能在大水中屹立不倒？">
+          🏗️ 怎样的建筑才能在大水中屹立不倒？
+        </button>
+        <button class="choice animate-in stagger-3" data-anchor-choice="洪水来了，救援船最快走哪条路？">
+          🚤 洪水来了，救援船最快走哪条路？
+        </button>
+        <button class="choice animate-in stagger-4" data-anchor-choice="如何规划整个社区让所有人都安全？">
+          🏘️ 如何规划整个社区让所有人都安全？
+        </button>
+      </div>
+      <label style="display:block;margin-top:20px;color:var(--muted);font-size:14px">或者，写下你自己的问题
+        <input id="learner-question-input" placeholder="把你卡住的问题写在这里" style="margin-top:8px">
+      </label>
+      <div class="result warn" id="anchor-feedback" style="margin-top:16px">👆 选择一个锚点问题，整个PBL项目将围绕它展开。</div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 3: 5-Day Overview + Objectives -->
+<section class="slide-page" data-page-type="objectives" data-page-index="2" data-tts="overview" data-tsh="5天概览与学习目标">
+  <div class="slide-inner">
+    <div class="card">
+      <div class="section-header">
+        <span class="phase-tag" data-variant="success">Overview</span>
+        <h2>5天行程速览</h2>
+      </div>
+      <div class="grid grid-2" style="margin-bottom:20px">
+        <div class="card card-sm animate-in stagger-1" style="border-left:4px solid var(--brand)">
+          <span class="day-badge d1">Day 1</span>
+          <p style="color:var(--text);margin:8px 0 0;font-size:14px"><strong>侦察兵</strong> — 洪水从哪里来？到哪里去？</p>
+          <p style="color:var(--muted);margin:4px 0 0;font-size:13px">现象探究 · 地形认知 · 实地观察</p>
+        </div>
+        <div class="card card-sm animate-in stagger-1" style="border-left:4px solid var(--brand-2)">
+          <span class="day-badge d2">Day 2</span>
+          <p style="color:var(--text);margin:8px 0 0;font-size:14px"><strong>建筑师</strong> — 什么样的房子不怕水？</p>
+          <p style="color:var(--muted);margin:4px 0 0;font-size:13px">选址原理 · 结构设计 · 模型搭建</p>
+        </div>
+        <div class="card card-sm animate-in stagger-2" style="border-left:4px solid var(--accent)">
+          <span class="day-badge d3">Day 3</span>
+          <p style="color:var(--text);margin:8px 0 0;font-size:14px"><strong>领航员</strong> — 洪水来了怎么救援？</p>
+          <p style="color:var(--muted);margin:4px 0 0;font-size:13px">航道认知 · 地图阅读 · 路线规划</p>
+        </div>
+        <div class="card card-sm animate-in stagger-2" style="border-left:4px solid var(--warn)">
+          <span class="day-badge d4">Day 4</span>
+          <p style="color:var(--text);margin:8px 0 0;font-size:14px"><strong>规划师</strong> — 为小镇穿上铠甲</p>
+          <p style="color:var(--muted);margin:4px 0 0;font-size:13px">综合规划 · 方案整合 · 沙盘制作</p>
+        </div>
+        <div class="card card-sm animate-in stagger-3" style="border-left:4px solid var(--danger);grid-column:1/-1">
+          <span class="day-badge d5">Day 5</span>
+          <p style="color:var(--text);margin:8px 0 0;font-size:14px"><strong>指挥官</strong> — 我们的铠甲，展示！</p>
+          <p style="color:var(--muted);margin:4px 0 0;font-size:13px">方案答辩 · 后测评估 · 授勋仪式</p>
+        </div>
+      </div>
+      <div class="section-header">
+        <span class="phase-tag" data-variant="success">Objectives</span>
+        <h3 style="margin:0">学习目标</h3>
+      </div>
+      <ul class="ta-objectives">
+        <li>理解洪水三要素：降水 · 地形 · 排水，建立科学认知</li>
+        <li>能解释建筑选址与防汛设计的基本原理，动手制作防洪建筑模型</li>
+        <li>掌握航道规划与救援路线选择的方法，学会阅读地形图</li>
+        <li>综合设计一个兼顾建筑安全与航道畅通的社区方案</li>
+        <li>在团队协作中培养系统思维、批判性思考和沟通表达能力</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Page 4: Day 1 Marker -->
+<section class="slide-page" data-page-type="day-marker" data-page-index="3" data-tts="day1-marker" data-tsh="Day 1 - 侦察兵：洪水从哪里来到哪里去">
+  <div class="slide-inner">
+    <div class="day-marker-content animate-in">
+      <div class="day-num">Day 1</div>
+      <div class="day-title">侦察兵</div>
+      <div class="day-subtitle">洪水从哪里来？到哪里去？<br>现象探究 · 地形认知 · 实地观察</div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 5: Day 1 - ABT + Core Concepts -->
+<section class="slide-page" data-page-type="concept" data-page-index="4" data-tts="day1-abt" data-tsh="Day 1 - 认识洪水：三要素与山城地形">
+  <div class="slide-inner">
+    <div class="card">
+      <div class="section-header">
+        <span class="day-badge d1">Day 1</span>
+        <span class="phase-tag">侦察兵</span>
+        <h2>认识洪水：水从哪里涨起来？</h2>
+      </div>
+      <div class="card glass" style="margin:16px 0;padding:20px;border-radius:var(--card-radius-sm)">
+        <p style="margin:0 0 8px"><strong style="color:var(--accent)">🔍 已经知道</strong> 我们住在重庆这样的山城，夏天经常下暴雨，江河水位会涨。</p>
+        <p style="margin:0 0 8px"><strong style="color:var(--warn)">⚠️ 但问题是</strong> 为什么同样的雨量，有些地方变成汪洋大海，有些地方却安然无恙？</p>
+        <p style="margin:0"><strong style="color:var(--brand)">💡 所以今天要解开</strong> 洪水的「三要素」秘密：降水 + 地形 + 排水。</p>
+      </div>
+      <div class="grid grid-3" style="margin-top:20px">
+        <div class="card card-sm animate-in stagger-1">
+          <h3 style="color:var(--brand);margin-bottom:8px;font-size:16px">🌧️ 降水</h3>
+          <p style="color:var(--text-secondary);margin:0;font-size:14px">雨量多大？下多久？暴雨 vs 绵绵细雨，差别在哪？</p>
+        </div>
+        <div class="card card-sm animate-in stagger-2">
+          <h3 style="color:var(--brand-2);margin-bottom:8px;font-size:16px">⛰️ 地形</h3>
+          <p style="color:var(--text-secondary);margin:0;font-size:14px">水往低处流！山城的地形让水集中到哪些地方？</p>
+        </div>
+        <div class="card card-sm animate-in stagger-3">
+          <h3 style="color:var(--accent);margin-bottom:8px;font-size:16px">🚿 排水</h3>
+          <p style="color:var(--text-secondary);margin:0;font-size:14px">下水道够大吗？河道够宽吗？水能及时排走吗？</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 6: Day 1 - Watershed & Terrain -->
+<section class="slide-page" data-page-type="concept" data-page-index="5" data-tts="day1-terrain" data-tsh="Day 1 - 山城特有的流域与地形">
+  <div class="slide-inner">
+    <div class="card">
+      <div class="section-header">
+        <span class="day-badge d1">Day 1</span>
+        <span class="phase-tag">Concept</span>
+        <h2>山城的「天然漏斗」</h2>
+      </div>
+      <p style="color:var(--text-secondary);margin:0 0 20px;font-size:15px;line-height:1.8">
+        重庆被称为"山城"不是没有原因的。两江（长江、嘉陵江）环绕，坡陡谷深，暴雨时山上的水快速汇入低洼地带，就像一个大漏斗。理解了这个，就能明白为什么有些地方总是先被淹。
+      </p>
+      <div class="grid grid-2" style="margin-top:16px">
+        <div class="card card-sm animate-in stagger-1">
+          <h3 style="color:var(--accent);margin-bottom:8px">✅ 安全区特征</h3>
+          <ul style="color:var(--text-secondary);font-size:14px;margin:0;padding-left:20px;line-height:1.8">
+            <li>地势较高（海拔高于历史最高水位）</li>
+            <li>坡度适中（不太陡、不太平）</li>
+            <li>排水通畅，远离河道弯曲处</li>
+          </ul>
+        </div>
+        <div class="card card-sm animate-in stagger-2">
+          <h3 style="color:var(--warn);margin-bottom:8px">⚠️ 危险区特征</h3>
+          <ul style="color:var(--text-secondary);font-size:14px;margin:0;padding-left:20px;line-height:1.8">
+            <li>低洼地带（江边、山谷底部）</li>
+            <li>河道拐弯处内侧</li>
+            <li>山脚冲积扇（泥石流风险）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 7: Day 1 - Inquiry Log -->
+<section class="slide-page" data-page-type="interactive" data-page-index="6" data-tts="day1-log" data-tsh="Day 1 - 探究日志：记录你的观察与发现">
+  <div class="slide-inner">
+    <div class="card">
+      <div class="section-header">
+        <span class="day-badge d1">Day 1</span>
+        <span class="phase-tag" data-variant="success">Inquiry Log</span>
+        <h2>📓 第一天探究日志</h2>
+      </div>
+      <p style="color:var(--muted);margin:0 0 16px">实地走访社区后，把你的观察记录下来。</p>
+      <div class="grid" style="gap:14px">
+        <label class="card card-sm animate-in stagger-1" style="display:flex;flex-direction:column;gap:8px">
+          <span style="color:var(--accent);font-weight:600;font-size:14px">💡 我的假设：哪里最容易积水？为什么？</span>
+          <textarea style="min-height:70px" placeholder="我猜___地方最容易积水，因为___"></textarea>
+        </label>
+        <label class="card card-sm animate-in stagger-2" style="display:flex;flex-direction:column;gap:8px">
+          <span style="color:var(--brand);font-weight:600;font-size:14px">📊 我的证据：你看到了什么？</span>
+          <textarea style="min-height:70px" placeholder="我在___地方观察到___（地形/排水口/坡度）"></textarea>
+        </label>
+        <label class="card card-sm animate-in stagger-3" style="display:flex;flex-direction:column;gap:8px">
+          <span style="color:var(--brand-2);font-weight:600;font-size:14px">✅ 我的结论：这片区域安全吗？</span>
+          <textarea style="min-height:70px" placeholder="我认为___区域在暴雨中是（安全/危险）的，因为___"></textarea>
+        </label>
+      </div>
+      <div class="result warn" style="margin-top:14px;display:flex;gap:12px;align-items:flex-start">
+        <span style="color:var(--muted);flex-shrink:0">📋 评分标准：</span>
+        <span style="color:var(--text-secondary);font-size:14px">假设明确(30分) + 证据具体(30分) + 结论有理有据(40分) = 满分100分</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 8: Day 2 Marker -->
+<section class="slide-page" data-page-type="day-marker" data-page-index="7" data-tts="day2-marker" data-tsh="Day 2 - 建筑师：什么样的房子不怕水">
+  <div class="slide-inner">
+    <div class="day-marker-content animate-in">
+      <div class="day-num">Day 2</div>
+      <div class="day-title">建筑师</div>
+      <div class="day-subtitle">什么样的房子不怕水？<br>选址原理 · 结构设计 · 模型搭建</div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 9: Day 2 - Building Principles -->
+<section class="slide-page" data-page-type="concept" data-page-index="8" data-tts="day2-principles" data-tsh="Day 2 - 建筑选址与防汛设计四大法则">
+  <div class="slide-inner">
+    <div class="card">
+      <div class="section-header">
+        <span class="day-badge d2">Day 2</span>
+        <span class="phase-tag">建筑师</span>
+        <h2>防汛建筑的四大法则</h2>
+      </div>
+      <div class="grid grid-2" style="margin-top:16px">
+        <div class="card card-sm animate-in stagger-1">
+          <h3 style="color:var(--brand);margin-bottom:6px;font-size:15px">🏔️ 法则一：择高而建</h3>
+          <p style="color:var(--text-secondary);margin:0;font-size:14px">关键建筑（医院、学校、消防站）必须建在历史最高洪水位以上至少2米的位置。</p>
+        </div>
+        <div class="card card-sm animate-in stagger-1">
+          <h3 style="color:var(--brand-2);margin-bottom:6px;font-size:15px">🪵 法则二：架空设计</h3>
+          <p style="color:var(--text-secondary);margin:0;font-size:14px">像重庆吊脚楼一样，底层架空让水从下面流过。柱子用钢筋混凝土而不是木头。</p>
+        </div>
+        <div class="card card-sm animate-in stagger-2">
+          <h3 style="color:var(--accent);margin-bottom:6px;font-size:15px">🧱 法则三：防洪屏障</h3>
+          <p style="color:var(--text-secondary);margin:0;font-size:14px">在建筑周围设置防洪墙、挡水板、沙袋防线，形成「水上长城」。</p>
+        </div>
+        <div class="card card-sm animate-in stagger-2">
+          <h3 style="color:var(--warn);margin-bottom:6px;font-size:15px">↗️ 法则四：逃生通道</h3>
+          <p style="color:var(--text-secondary);margin:0;font-size:14px">每栋建筑至少有两条通向高处的逃生路线，楼梯通向屋顶而非地下室。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 10: Day 2 - Case Studies -->
+<section class="slide-page" data-page-type="concept" data-page-index="9" data-tts="day2-cases" data-tsh="Day 2 - 真实案例：重庆吊脚楼与日本防洪建筑">
+  <div class="slide-inner">
+    <div class="card">
+      <div class="section-header">
+        <span class="day-badge d2">Day 2</span>
+        <span class="phase-tag" data-variant="purple">Case Study</span>
+        <h2>真实案例：会「躲水」的建筑</h2>
+      </div>
+      <div class="grid grid-2" style="margin-top:16px">
+        <div class="card card-sm animate-in stagger-1">
+          <h3 style="color:var(--brand);margin-bottom:8px">🏠 重庆吊脚楼</h3>
+          <p style="color:var(--text-secondary);margin:0;font-size:14px;line-height:1.7">
+            传统的重庆吊脚楼依山而建，底层用长木柱架空——洪水来的时候，水从柱子间流过，房子本身不受冲击。这是老祖宗留给山城的智慧！
+          </p>
+        </div>
+        <div class="card card-sm animate-in stagger-2">
+          <h3 style="color:var(--brand-2);margin-bottom:8px">🇯🇵 日本「防灾地下神殿」</h3>
+          <p style="color:var(--text-secondary);margin:0;font-size:14px;line-height:1.7">
+            东京地下50米建造了巨大的排水宫殿——59根大柱子支撑，暴雨时把洪水引入地下，保护城市不内涝。这就是现代工程的魔力！
+          </p>
+        </div>
+      </div>
+      <div class="card glass" style="margin-top:16px;padding:16px;border-radius:var(--card-radius-sm)">
+        <p style="margin:0;color:var(--muted);font-size:14px">
+          💭 <strong style="color:var(--text)">思考：</strong>如果让你设计一栋不怕洪水的房子，你会借鉴哪些设计？最适合你的社区的是哪种？
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 11: Day 2 - Interactive: Build a House Canvas -->
+<section class="slide-page" data-page-type="interactive" data-page-index="10" data-tts="day2-canvas" data-tsh="Day 2 - 动手画：在你的小镇地图上放置建筑">
+  <div class="slide-inner">
+    <div class="card card-glow">
+      <div class="section-header">
+        <span class="day-badge d2">Day 2</span>
+        <span class="phase-tag" data-variant="success">Interactive</span>
+        <h2>🖌️ 在你的小镇地图上放置建筑</h2>
+      </div>
+      <p style="color:var(--muted);margin:0 0 14px">下方是一张山城小镇的地图。点击不同位置放置🏥医院、🏫学校和🏠住宅，观察它们是否在安全区域。</p>
+      <div class="canvas-wrap">
+        <canvas id="day2-canvas" width="760" height="400" aria-label="小镇建筑放置互动画布" style="width:100%;display:block;border-radius:12px"></canvas>
+      </div>
+      <div class="flex-row" style="margin-top:12px">
+        <button class="choice" id="place-hospital" style="flex:1;text-align:center">🏥 放置医院</button>
+        <button class="choice" id="place-school" style="flex:1;text-align:center">🏫 放置学校</button>
+        <button class="choice" id="place-house" style="flex:1;text-align:center">🏠 放置住宅</button>
+        <button class="choice" id="reset-day2" style="flex:0 0 auto;background:rgba(239,68,68,0.08);border-color:rgba(239,68,68,0.2)">🔄 重置</button>
+      </div>
+      <div class="result warn" id="day2-feedback" style="margin-top:12px">👆 先选择建筑类型，再点击地图上你想放置的位置。</div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 12: Day 3 Marker -->
+<section class="slide-page" data-page-type="day-marker" data-page-index="11" data-tts="day3-marker" data-tsh="Day 3 - 领航员：洪水来了怎么救援">
+  <div class="slide-inner">
+    <div class="day-marker-content animate-in">
+      <div class="day-num">Day 3</div>
+      <div class="day-title">领航员</div>
+      <div class="day-subtitle">洪水来了怎么救援？<br>航道认知 · 地图阅读 · 路线规划</div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 13: Day 3 - Navigation Basics -->
+<section class="slide-page" data-page-type="concept" data-page-index="12" data-tts="day3-navigation" data-tsh="Day 3 - 航道知识：影响救援船行驶的三大因素">
+  <div class="slide-inner">
+    <div class="card">
+      <div class="section-header">
+        <span class="day-badge d3">Day 3</span>
+        <span class="phase-tag">领航员</span>
+        <h2>救援船怎么选路线？</h2>
+      </div>
+      <p style="color:var(--text-secondary);margin:0 0 20px;font-size:15px;line-height:1.8">
+        当洪水淹没道路，救援船就成了「水上救护车」。但不是随便哪条水路都能走——影响救援船行驶的有三大因素：
+      </p>
+      <div class="grid grid-3" style="margin-top:16px">
+        <div class="card card-sm animate-in stagger-1">
+          <h3 style="color:var(--brand);margin-bottom:8px;font-size:15px">📏 水深</h3>
+          <p style="color:var(--text-secondary);margin:0;font-size:14px">太浅船会搁浅，太深水流可能太急。救援船需要至少1.5米水深。</p>
+        </div>
+        <div class="card card-sm animate-in stagger-2">
+          <h3 style="color:var(--brand-2);margin-bottom:8px;font-size:15px">🧭 障碍物</h3>
+          <p style="color:var(--text-secondary);margin:0;font-size:14px">倒塌的电线杆、冲走的汽车、断裂的树木——洪水中到处都是绊脚石。</p>
+        </div>
+        <div class="card card-sm animate-in stagger-3">
+          <h3 style="color:var(--accent);margin-bottom:8px;font-size:15px">🌊 水流方向</h3>
+          <p style="color:var(--text-secondary);margin:0;font-size:14px">顺流快但难控制；逆流安全但耗油。你会怎么选？</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 14: Day 3 - Rescue Route Planning -->
+<section class="slide-page" data-page-type="concept" data-page-index="13" data-tts="day3-routes" data-tsh="Day 3 - 救援路线设计：安全 vs 快速">
+  <div class="slide-inner">
+    <div class="card">
+      <div class="section-header">
+        <span class="day-badge d3">Day 3</span>
+        <span class="phase-tag" data-variant="purple">Strategy</span>
+        <h2>救援路线的「安全 vs 速度」博弈</h2>
+      </div>
+      <div class="grid grid-2" style="margin-top:16px">
+        <div class="card card-sm animate-in stagger-1" style="border-left:3px solid var(--accent)">
+          <h3 style="color:var(--accent);margin-bottom:8px">🟢 安全优先路线</h3>
+          <ul style="color:var(--text-secondary);font-size:14px;margin:0;padding-left:20px;line-height:1.8">
+            <li>沿主航道行驶（水面宽、障碍少）</li>
+            <li>逆流慢速，保持船体稳定</li>
+            <li>绕开桥洞和狭窄水道</li>
+            <li><strong>到达时间：40分钟</strong></li>
+          </ul>
+        </div>
+        <div class="card card-sm animate-in stagger-2" style="border-left:3px solid var(--warn)">
+          <h3 style="color:var(--warn);margin-bottom:8px">🟡 快速优先路线</h3>
+          <ul style="color:var(--text-secondary);font-size:14px;margin:0;padding-left:20px;line-height:1.8">
+            <li>走捷径水道（窄但近）</li>
+            <li>顺流加速，借水流前进</li>
+            <li>需穿越两座桥洞</li>
+            <li><strong>到达时间：25分钟</strong></li>
+            <li style="color:var(--danger)">⚠️ 有撞上漂浮物风险</li>
+          </ul>
+        </div>
+      </div>
+      <div class="result warn" style="margin-top:16px">
+        <strong>💡 黄金法则：</strong>救援不是赛车！船员和灾民的安全排在第一位。在真实救援中，安全路线永远优先于快速路线。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 15: Day 3 - Interactive: Rescue Route Canvas -->
+<section class="slide-page" data-page-type="interactive" data-page-index="14" data-tts="day3-canvas" data-tsh="Day 3 - 动手画：规划救援船的最佳航线">
+  <div class="slide-inner">
+    <div class="card card-glow">
+      <div class="section-header">
+        <span class="day-badge d3">Day 3</span>
+        <span class="phase-tag" data-variant="success">Interactive</span>
+        <h2>🗺️ 画出救援船的最佳航线</h2>
+      </div>
+      <p style="color:var(--muted);margin:0 0 14px">地图上标出了救援站(🚤)和受困点(🆘)。点击路径点来画出你的救援航线，避开障碍物！</p>
+      <div class="canvas-wrap">
+        <canvas id="day3-canvas" width="760" height="400" aria-label="救援航线规划画布" style="width:100%;display:block;border-radius:12px"></canvas>
+      </div>
+      <div class="flex-row" style="margin-top:12px">
+        <button class="choice" id="add-waypoint" style="flex:1;text-align:center">➕ 添加路径点</button>
+        <button class="choice" id="calc-route" style="flex:1;text-align:center">📐 计算航线</button>
+        <button class="choice" id="reset-day3" style="flex:0 0 auto;background:rgba(239,68,68,0.08);border-color:rgba(239,68,68,0.2)">🔄 重置</button>
+      </div>
+      <div class="result warn" id="day3-feedback" style="margin-top:12px">👆 点击「添加路径点」后在画布上点击设置航点，再点「计算航线」看你的路线。</div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 16: Day 4 Marker -->
+<section class="slide-page" data-page-type="day-marker" data-page-index="15" data-tts="day4-marker" data-tsh="Day 4 - 规划师：为小镇穿上铠甲">
+  <div class="slide-inner">
+    <div class="day-marker-content animate-in">
+      <div class="day-num">Day 4</div>
+      <div class="day-title">规划师</div>
+      <div class="day-subtitle">为小镇穿上铠甲<br>综合规划 · 方案整合 · 沙盘制作</div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 17: Day 4 - Comprehensive Planning -->
+<section class="slide-page" data-page-type="concept" data-page-index="16" data-tts="day4-plan" data-tsh="Day 4 - 综合规划六大要素">
+  <div class="slide-inner">
+    <div class="card">
+      <div class="section-header">
+        <span class="day-badge d4">Day 4</span>
+        <span class="phase-tag">规划师</span>
+        <h2>综合规划：六大要素缺一不可</h2>
+      </div>
+      <p style="color:var(--text-secondary);margin:0 0 16px;font-size:15px">前三天分别学了地形、建筑、航道，今天要把它们整合到一张完整的小镇规划图里。</p>
+      <div class="grid grid-2" style="margin-top:16px">
+        <div class="card card-sm animate-in stagger-1" style="border-left:3px solid var(--brand)">
+          <h3 style="color:var(--brand);margin-bottom:4px;font-size:14px">❶ 安全高地</h3><p style="color:var(--text-secondary);margin:0;font-size:13px">医院、学校、消防站建在高处</p>
+        </div>
+        <div class="card card-sm animate-in stagger-1" style="border-left:3px solid var(--brand-2)">
+          <h3 style="color:var(--brand-2);margin-bottom:4px;font-size:14px">❷ 防洪建筑</h3><p style="color:var(--text-secondary);margin:0;font-size:13px">架空设计 + 防洪墙 + 安全屋顶</p>
+        </div>
+        <div class="card card-sm animate-in stagger-2" style="border-left:3px solid var(--accent)">
+          <h3 style="color:var(--accent);margin-bottom:4px;font-size:14px">❸ 救援航道</h3><p style="color:var(--text-secondary);margin:0;font-size:13px">主航道 + 备用航道 + 标记物</p>
+        </div>
+        <div class="card card-sm animate-in stagger-2" style="border-left:3px solid var(--warn)">
+          <h3 style="color:var(--warn);margin-bottom:4px;font-size:14px">❹ 避难所</h3><p style="color:var(--text-secondary);margin:0;font-size:13px">每500米至少一个，物资储备充足</p>
+        </div>
+        <div class="card card-sm animate-in stagger-3" style="border-left:3px solid var(--danger);grid-column:1/-1">
+          <h3 style="color:var(--danger);margin-bottom:4px;font-size:14px">❺ 预警系统 + ❻ 物资储备</h3>
+          <p style="color:var(--text-secondary);margin:0;font-size:13px">水位监测站、广播喇叭、应急物资仓库（食物、水、药品、救生衣）</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 18: Day 4 - Main Interactive: Community Planner -->
+<section class="slide-page" data-page-type="interactive" data-page-index="17" data-tts="day4-canvas" data-tsh="Day 4 - 核心互动：在线规划你的小镇">
+  <div class="slide-inner">
+    <div class="card card-glow">
+      <div class="section-header">
+        <span class="day-badge d4">Day 4</span>
+        <span class="phase-tag" data-variant="success">Planner</span>
+        <h2>🏘️ 社区规划画布：在线规划你的小镇</h2>
+      </div>
+      <p style="color:var(--muted);margin:0 0 12px">
+        选择下方工具，在画布上点击放置。完成后点击「评估安全性」查看每个建筑的风险等级。
+      </p>
+      <div class="flex-row" style="margin-top:0">
+        <button class="choice" id="tool-hospital" style="flex:1;text-align:center;font-size:13px">🏥 医院</button>
+        <button class="choice" id="tool-school" style="flex:1;text-align:center;font-size:13px">🏫 学校</button>
+        <button class="choice" id="tool-shelter" style="flex:1;text-align:center;font-size:13px">🏕️ 避难所</button>
+        <button class="choice" id="tool-dock" style="flex:1;text-align:center;font-size:13px">🚤 码头</button>
+      </div>
+      <div class="canvas-wrap" style="margin-top:12px">
+        <canvas id="day4-canvas" width="760" height="420" aria-label="社区规划交互画布" style="width:100%;display:block;border-radius:12px"></canvas>
+      </div>
+      <div class="flex-row" style="margin-top:12px">
+        <button class="choice" id="eval-safety" style="flex:1;text-align:center;background:rgba(34,197,94,0.08);border-color:rgba(34,197,94,0.2)">✅ 评估安全性</button>
+        <button class="choice" id="reset-day4" style="flex:0 0 auto;background:rgba(239,68,68,0.08);border-color:rgba(239,68,68,0.2)">🔄 重置</button>
+      </div>
+      <div class="result warn" id="day4-feedback" style="margin-top:12px;max-height:120px;overflow-y:auto">
+        👆 选择一个工具（如「🏥 医院」），然后在画布上点击放置。放完后点「✅ 评估安全性」看看你的规划是否合理。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 19: Day 4 - Inquiry Log -->
+<section class="slide-page" data-page-type="interactive" data-page-index="18" data-tts="day4-log" data-tsh="Day 4 - 探究日志：记录规划决策与理由">
+  <div class="slide-inner">
+    <div class="card">
+      <div class="section-header">
+        <span class="day-badge d4">Day 4</span>
+        <span class="phase-tag" data-variant="success">Inquiry Log</span>
+        <h2>📓 第四天探究日志：我的规划决策</h2>
+      </div>
+      <div class="grid" style="gap:14px;margin-top:16px">
+        <label class="card card-sm animate-in stagger-1" style="display:flex;flex-direction:column;gap:8px">
+          <span style="color:var(--accent);font-weight:600;font-size:14px">💡 我的假设：为什么这样布局最安全？</span>
+          <textarea style="min-height:60px" placeholder="我把医院放在___因为___，避难所放在___因为___"></textarea>
+        </label>
+        <label class="card card-sm animate-in stagger-2" style="display:flex;flex-direction:column;gap:8px">
+          <span style="color:var(--brand);font-weight:600;font-size:14px">📊 我的权衡：有没有两难的选择？</span>
+          <textarea style="min-height:60px" placeholder="在___和___之间我选择了___，因为___"></textarea>
+        </label>
+        <label class="card card-sm animate-in stagger-3" style="display:flex;flex-direction:column;gap:8px">
+          <span style="color:var(--brand-2);font-weight:600;font-size:14px">✅ 我的结论：这个方案经得起考验吗？</span>
+          <textarea style="min-height:60px" placeholder="我的方案最坚固的部分是___，还需要改进的是___"></textarea>
+        </label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 20: Day 5 Marker -->
+<section class="slide-page" data-page-type="day-marker" data-page-index="19" data-tts="day5-marker" data-tsh="Day 5 - 指挥官：我们的铠甲展示">
+  <div class="slide-inner">
+    <div class="day-marker-content animate-in">
+      <div class="day-num">Day 5</div>
+      <div class="day-title">指挥官</div>
+      <div class="day-subtitle">我们的铠甲，展示！<br>方案答辩 · 后测评估 · 授勋仪式</div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 21: Day 5 - Rubric & Presentation -->
+<section class="slide-page" data-page-type="concept" data-page-index="20" data-tts="day5-rubric" data-tsh="Day 5 - 答辩评分标准与流程">
+  <div class="slide-inner">
+    <div class="card">
+      <div class="section-header">
+        <span class="day-badge d5">Day 5</span>
+        <span class="phase-tag" data-variant="purple">Presentation</span>
+        <h2>成果展示评分标准</h2>
+      </div>
+      <p style="color:var(--muted);margin:0 0 14px">每组10分钟答辩：5分钟展示 + 3分钟评委提问 + 2分钟互评</p>
+      <div style="overflow-x:auto">
+        <table class="rubric-table">
+          <thead>
+            <tr><th>评分维度</th><th>权重</th><th>优秀(90-100)</th><th>良好(70-89)</th><th>待改进(&lt;70)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>建筑选址安全性</td><td>25%</td><td>所有关键建筑在安全区</td><td>1-2个建筑位置欠佳</td><td>选址缺乏依据</td></tr>
+            <tr><td>航道救援合理性</td><td>25%</td><td>路线最优，备选方案完整</td><td>有主路线但缺乏备选</td><td>路线混乱/不合理</td></tr>
+            <tr><td>综合规划完整性</td><td>20%</td><td>六大要素全覆盖</td><td>覆盖4-5个要素</td><td>要素缺失严重</td></tr>
+            <tr><td>团队协作与表达</td><td>15%</td><td>分工明确，表达清晰</td><td>基本协作，略有卡顿</td><td>协作混乱</td></tr>
+            <tr><td>创新与亮点</td><td>15%</td><td>有独特创意设计</td><td>有借鉴但未创新</td><td>方案雷同无特色</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 22: Post-test -->
+<section class="slide-page" data-page-type="quiz" data-page-index="21" data-tts="posttest" data-tsh="后测 - 用新情境检验学到的知识">
+  <div class="slide-inner">
+    <div class="card card-accent">
+      <div class="section-header">
+        <span class="phase-tag" data-variant="warn">Posttest</span>
+        <h2>后测：你是合格的防汛小卫士吗？</h2>
+      </div>
+      <p style="color:var(--text-secondary);margin:0 0 20px;font-size:16px">
+        🌊 新情境：假如下周台风带来特大暴雨，你所在的小镇将面临50年一遇的洪水。镇长让你快速评估小镇的安全状况。
+      </p>
+
+      <p style="color:var(--brand);margin:16px 0 8px;font-weight:600">第1题：以下哪栋建筑最应该优先安置在最高处？</p>
+      <div class="grid">
+        <button class="choice animate-in stagger-1" data-posttest-choice="A" data-correct="false" data-diagnosis="商场虽然重要，但在灾害中不如医疗救援紧急。">A. 商场</button>
+        <button class="choice animate-in stagger-2" data-posttest-choice="B" data-correct="true" data-diagnosis="✅ 正确！医院是灾害救援的核心，必须建在最高最安全的位置，确保洪水中也能运转。">B. 医院</button>
+        <button class="choice animate-in stagger-3" data-posttest-choice="C" data-correct="false" data-diagnosis="运动场可以做临时避难所，但不是最优先的。">C. 运动场</button>
+      </div>
+
+      <p style="color:var(--brand);margin:16px 0 8px;font-weight:600">第2题：救援船应该走哪条路线？</p>
+      <div class="grid">
+        <button class="choice animate-in stagger-1" data-posttest-choice="D" data-correct="true" data-diagnosis="✅ 正确！救援安全第一，绕开危险水域才是专业选择。">D. 沿主航道绕行，虽然远一点但最安全</button>
+        <button class="choice animate-in stagger-2" data-posttest-choice="E" data-correct="false" data-diagnosis="抄近道看似快，但狭窄水道中一旦撞上障碍物就全完了。">E. 抄近道走狭窄水道，最快到达</button>
+      </div>
+
+      <p style="color:var(--brand);margin:16px 0 8px;font-weight:600">第3题：你认为今天学到的最重要的防汛知识是什么？</p>
+      <textarea id="posttest-essay" style="min-height:60px" placeholder="写下你的想法..."></textarea>
+
+      <div class="result warn" data-feedback-for="posttest" style="margin-top:16px">👆 独立完成所有题目。做完后和你的队友讨论答案。</div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 23: Summary & Reflection -->
+<section class="slide-page" data-page-type="summary" data-page-index="22" data-tts="summary" data-tsh="总结 - 回到核心问题，形成可迁移的防灾思维">
+  <div class="slide-inner">
+    <div class="card card-glow">
+      <div class="section-header">
+        <span class="phase-tag" data-variant="success">Summary</span>
+        <h2>5天之后，你学到了什么？</h2>
+      </div>
+      <p style="color:var(--text-secondary);margin:0 0 16px;font-size:16px;line-height:1.8">
+        回到第一天的问题：「如果你是一座山城小镇的规划师，怎样设计建筑和航道，让小镇抵御50年一遇的洪水？」
+      </p>
+      <p style="color:var(--muted);margin:0 0 24px;font-size:15px;line-height:1.8">
+        现在，你已经有了答案——它不只是「建防洪墙」或「搬到高处」，而是一整套系统思维：
+      </p>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="animate-in stagger-1" style="display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-radius:var(--card-radius-sm);background:rgba(56,189,248,0.04);border:1px solid var(--line-subtle)">
+          <span style="color:var(--brand);font-weight:700;flex-shrink:0">01</span>
+          <span style="color:var(--text-secondary)"><strong>看懂地形</strong> — 知道水往哪里流，哪里是天然的安全区和危险区</span>
+        </div>
+        <div class="animate-in stagger-2" style="display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-radius:var(--card-radius-sm);background:rgba(167,139,250,0.04);border:1px solid var(--line-subtle)">
+          <span style="color:var(--brand-2);font-weight:700;flex-shrink:0">02</span>
+          <span style="color:var(--text-secondary)"><strong>建对房子</strong> — 择高而建、架空设计、防洪屏障、逃生通道，四法则守护生命</span>
+        </div>
+        <div class="animate-in stagger-3" style="display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-radius:var(--card-radius-sm);background:rgba(52,211,153,0.04);border:1px solid var(--line-subtle)">
+          <span style="color:var(--accent);font-weight:700;flex-shrink:0">03</span>
+          <span style="color:var(--text-secondary)"><strong>规划救援</strong> — 水深、障碍物、水流方向决定航线；安全永远优先于速度</span>
+        </div>
+        <div class="animate-in stagger-4" style="display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-radius:var(--card-radius-sm);background:rgba(245,158,11,0.04);border:1px solid var(--line-subtle)">
+          <span style="color:var(--warn);font-weight:700;flex-shrink:0">04</span>
+          <span style="color:var(--text-secondary)"><strong>系统思考</strong> — 建筑、航道、避难所、预警、物资，六要素缺一不可</span>
+        </div>
+      </div>
+      <div class="result" style="margin-top:24px;display:flex;align-items:center;gap:12px">
+        <span style="font-size:28px">🛡️</span>
+        <span style="color:var(--text-secondary)">现在你有了自己的「少年铠甲」——既有知识，也有方法，更有守护家人和社区的能力。</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 24: Knowledge Graph -->
+<section class="slide-page" data-page-type="summary" data-page-index="23" data-tts="knowledge-graph" data-tsh="知识图谱 - 查看前置、后续与同域知识">
+  <div class="slide-inner">
+    <div class="card card-glow">
+      <div class="section-header">
+        <span class="phase-tag" data-variant="purple">Knowledge Graph</span>
+        <h2>知识图谱</h2>
+      </div>
+      <p style="color:var(--muted);margin:0 0 16px">本项目的知识节点关系：前置知识、同期关联、后续延伸。</p>
+      <div data-teachany-kg="ext-disaster-flood-pbl-summer">
+        <canvas class="tkg-fallback-canvas" width="720" height="160" aria-label="知识图谱互动画布" style="display:block;width:100%;max-height:160px;border-radius:12px"></canvas>
+      </div>
+      <div class="grid grid-3" style="margin-top:16px">
+        <div class="card card-sm animate-in stagger-1" style="border-left:3px solid var(--brand)">
+          <h3 style="color:var(--brand);margin-bottom:4px;font-size:13px">📚 前置知识</h3>
+          <p style="color:var(--text-secondary);margin:0;font-size:12px">防灾减灾基础认知<br>地球水循环<br>地形与地图阅读</p>
+        </div>
+        <div class="card card-sm animate-in stagger-2" style="border-left:3px solid var(--accent)">
+          <h3 style="color:var(--accent);margin-bottom:4px;font-size:13px">🔗 同期关联</h3>
+          <p style="color:var(--text-secondary);margin:0;font-size:12px">地震避险PBL<br>火灾逃生演练<br>急救技能训练</p>
+        </div>
+        <div class="card card-sm animate-in stagger-3" style="border-left:3px solid var(--brand-2)">
+          <h3 style="color:var(--brand-2);margin-bottom:4px;font-size:13px">🚀 后续延伸</h3>
+          <p style="color:var(--text-secondary);margin:0;font-size:12px">城市规划入门<br>水文工程基础<br>气候变化与防灾</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI Tutor section removed for standalone version -->
+
+</div><!-- .slide-container -->
+
+<!-- Audio config removed for standalone version -->
+
+<nav class="slide-sidenav" id="slide-sidenav" aria-label="页面导航"></nav>
+
+<button class="play-mode-fab" id="play-mode-fab" aria-label="切换播放模式" title="切换播放模式">
+  <svg id="fab-icon-play" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+  <svg id="fab-icon-browse" viewBox="0 0 24 24" style="display:none"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+</button>
+
+<div class="slide-toolbar" id="slide-toolbar">
+  <button class="toolbar-btn" id="tb-prev" aria-label="上一页" title="上一页">
+    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <div class="toolbar-progress" id="tb-progress" title="进度">
+    <div class="toolbar-progress-fill" id="tb-progress-fill"></div>
+  </div>
+  <span class="toolbar-page-info" id="tb-page-info">1 / 24</span>
+  <button class="toolbar-btn" id="tb-next" aria-label="下一页" title="下一页">
+    <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+  </button>
+  <button class="toolbar-btn" id="tb-autoplay" aria-label="自动播放" title="自动播放">
+    <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
+  </button>
+  <button class="toolbar-btn" id="tb-fullscreen" aria-label="全屏" title="全屏">
+    <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+  </button>
+</div>
+
+<script>
+/* ============================================================
+   TeachAny v2 Slide Controller + 3 Interactive Canvases
+   ============================================================ */
+(function(){
+  'use strict';
+  const container=document.getElementById('slide-container');
+  const pages=Array.from(document.querySelectorAll('.slide-page'));
+  const totalPages=pages.length;
+  let currentPage=0,isPlayMode=false,isAutoPlay=false,autoPlayTimer=null;
+  const progressBar=document.getElementById('slide-progress-bar');
+  const sidenav=document.getElementById('slide-sidenav');
+  const fab=document.getElementById('play-mode-fab');
+  const fabIconPlay=document.getElementById('fab-icon-play');
+  const fabIconBrowse=document.getElementById('fab-icon-browse');
+  const toolbar=document.getElementById('slide-toolbar');
+  const tbPrev=document.getElementById('tb-prev');
+  const tbNext=document.getElementById('tb-next');
+  const tbPageInfo=document.getElementById('tb-page-info');
+  const tbProgressFill=document.getElementById('tb-progress-fill');
+  const tbProgress=document.getElementById('tb-progress');
+  const tbAutoplay=document.getElementById('tb-autoplay');
+  const tbFullscreen=document.getElementById('tb-fullscreen');
+
+  function buildSidenav(){
+    sidenav.innerHTML='';
+    const counter=document.createElement('div');
+    counter.className='sidenav-counter';
+    counter.id='sidenav-counter';
+    counter.textContent='1/'+totalPages;
+    sidenav.appendChild(counter);
+    pages.forEach((p,i)=>{
+      const dot=document.createElement('button');
+      dot.className='sidenav-dot'+(i===0?' active':'');
+      dot.setAttribute('data-tooltip',p.dataset.tsh?.split(' - ')[0]||'第'+(i+1)+'页');
+      dot.setAttribute('aria-label','跳转到第'+(i+1)+'页');
+      dot.addEventListener('click',()=>goToPage(i));
+      sidenav.appendChild(dot);
+    });
+  }
+  function updateUI(){
+    const p=currentPage/(totalPages-1)*100;
+    progressBar.style.width=p+'%';tbProgressFill.style.width=p+'%';
+    tbPageInfo.textContent=(currentPage+1)+' / '+totalPages;
+    sidenav.querySelectorAll('.sidenav-dot').forEach((d,i)=>d.classList.toggle('active',i===currentPage));
+    const c=document.getElementById('sidenav-counter');if(c)c.textContent=(currentPage+1)+'/'+totalPages;
+    tbPrev.style.opacity=currentPage===0?'0.3':'1';
+    tbNext.style.opacity=currentPage===totalPages-1?'0.3':'1';
+  }
+  function goToPage(i){
+    if(i<0||i>=totalPages)return;
+    currentPage=i;
+    if(isPlayMode)pages[currentPage].scrollIntoView({behavior:'smooth',block:'start'});
+    else container.scrollTo({top:pages[currentPage].offsetTop,behavior:'smooth'});
+    updateUI();
+  }
+  function nextPage(){if(currentPage<totalPages-1)goToPage(currentPage+1);}
+  function prevPage(){if(currentPage>0)goToPage(currentPage-1);}
+  let scrollTimeout;
+  function onScroll(){
+    if(isPlayMode)return;
+    clearTimeout(scrollTimeout);
+    scrollTimeout=setTimeout(()=>{
+      let closest=0,minDist=Infinity;
+      pages.forEach((p,i)=>{const d=Math.abs(p.offsetTop-container.scrollTop);if(d<minDist){minDist=d;closest=i;}});
+      if(closest!==currentPage){currentPage=closest;updateUI();}
+    },100);
+  }
+  container.addEventListener('scroll',onScroll,{passive:true});
+  function togglePlayMode(){
+    isPlayMode=!isPlayMode;
+    document.body.classList.toggle('play-mode',isPlayMode);
+    document.body.classList.toggle('toolbar-visible',isPlayMode);
+    fabIconPlay.style.display=isPlayMode?'none':'block';
+    fabIconBrowse.style.display=isPlayMode?'block':'none';
+    if(isPlayMode)goToPage(currentPage);
+  }
+  fab.addEventListener('click',togglePlayMode);
+  tbPrev.addEventListener('click',prevPage);
+  tbNext.addEventListener('click',nextPage);
+  tbProgress.addEventListener('click',e=>{
+    const r=tbProgress.getBoundingClientRect();
+    goToPage(Math.round(((e.clientX-r.left)/r.width)*(totalPages-1)));
+  });
+  tbAutoplay.addEventListener('click',()=>{
+    isAutoPlay=!isAutoPlay;tbAutoplay.classList.toggle('active',isAutoPlay);
+    if(isAutoPlay)autoPlayTimer=setInterval(()=>{if(currentPage<totalPages-1)nextPage();else{tbAutoplay.classList.remove('active');isAutoPlay=false;clearInterval(autoPlayTimer);}},8000);
+    else clearInterval(autoPlayTimer);
+  });
+  tbFullscreen.addEventListener('click',()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();});
+  document.addEventListener('keydown',e=>{
+    if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+    switch(e.key){case'ArrowRight':case'ArrowDown':case' ':e.preventDefault();nextPage();break;case'ArrowLeft':case'ArrowUp':e.preventDefault();prevPage();break;case'f':case'F':if(!e.ctrlKey&&!e.metaKey)togglePlayMode();break;case'Escape':if(isPlayMode)togglePlayMode();break;}
+  });
+
+  window.__TEACHANY_LEARNER_QUESTION__='';
+  window.__TEACHANY_TUTOR_CONFIG__={courseId:'flood-summer-pbl',courseTitle:'少年铠甲·防汛小卫士',subject:'integrated-science',grade:'455',nodeId:'ext-disaster-flood-pbl-summer',lessonType:'inquiry-project',getLearnerQuestion:()=>window.__TEACHANY_LEARNER_QUESTION__||'',getContext:()=>{const c=pages[currentPage];return(c||document.body).innerText.slice(0,3000);}};
+  function setLearnerQuestion(q){window.__TEACHANY_LEARNER_QUESTION__=q||'';const f=document.getElementById('anchor-feedback');if(f)f.textContent=q?'🎯 你的问题：「'+q+'」':'👆 选择一个锚点问题，整个PBL项目将围绕它展开。';}
+  document.querySelectorAll('[data-anchor-choice]').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('[data-anchor-choice]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');setLearnerQuestion(b.getAttribute('data-anchor-choice')||b.textContent.trim());});});
+  document.getElementById('learner-question-input')?.addEventListener('input',e=>setLearnerQuestion(e.target.value.trim()));
+
+  // ─── Pretest / ConcepTest Handler ───
+  document.querySelectorAll('.choice[data-answer], .choice[data-posttest-choice]').forEach(b=>{
+    b.addEventListener('click',function(){
+      const parent=this.parentElement;
+      const isCorrect=this.dataset.answer==='correct'||this.dataset.correct==='true';
+      parent.querySelectorAll('.choice').forEach(c=>c.classList.remove('correct','wrong'));
+      this.classList.add(isCorrect?'correct':'wrong');
+      const fb=document.querySelector('[data-feedback-for="pretest"], [data-feedback-for="conceptest-1"], [data-feedback-for="posttest"]');
+      if(fb)fb.textContent=isCorrect?(this.dataset.diagnosis||'✅ 回答正确！'):(this.dataset.diagnosis||'❌ 再想想');
+    });
+  });
+
+  // ─── Canvas 1: Day 2 Building Placement ───
+  initDay2Canvas();
+  function initDay2Canvas(){
+    const c=document.getElementById('day2-canvas');if(!c)return;
+    const ctx=c.getContext('2d');
+    let tool=null;
+    const buildings=[];
+    const safeZones=[{x:80,y:30,w:280,h:100},{x:400,y:30,w:280,h:120},{x:120,y:270,w:520,h:90}];
+    const dangerZones=[{x:20,y:180,w:720,h:65}];
+
+    function draw(){
+      ctx.clearRect(0,0,c.width,c.height);
+      // Terrain
+      ctx.fillStyle='#0b1628';ctx.fillRect(0,0,c.width,c.height);
+      // Mountain (safe high ground)
+      ctx.fillStyle='#1e293b';ctx.beginPath();ctx.moveTo(0,200);ctx.lineTo(120,80);ctx.lineTo(240,140);ctx.lineTo(360,60);ctx.lineTo(480,160);ctx.lineTo(600,90);ctx.lineTo(760,150);ctx.lineTo(760,400);ctx.lineTo(0,400);ctx.closePath();ctx.fill();
+      // River (danger zone)
+      ctx.fillStyle='rgba(56,189,248,0.25)';ctx.beginPath();ctx.moveTo(0,280);ctx.quadraticCurveTo(380,320,760,260);ctx.lineTo(760,400);ctx.lineTo(0,400);ctx.closePath();ctx.fill();
+      ctx.strokeStyle='#38bdf8';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,280);ctx.quadraticCurveTo(380,320,760,260);ctx.stroke();
+      // Safe zones (green highlight)
+      safeZones.forEach(z=>{ctx.fillStyle='rgba(52,211,153,0.06)';ctx.fillRect(z.x,z.y,z.w,z.h);ctx.strokeStyle='rgba(52,211,153,0.2)';ctx.setLineDash([5,5]);ctx.strokeRect(z.x,z.y,z.w,z.h);ctx.setLineDash([]);});
+      // Labels
+      ctx.fillStyle='#9fb4cc';ctx.font='11px sans-serif';
+      ctx.fillText('🏔️ 安全高地',90,50);ctx.fillText('🏔️ 安全高地',420,50);
+      ctx.fillText('🌊 河流（危险区）',300,340);
+      // Buildings
+      buildings.forEach(b=>{ctx.fillStyle=b.color;ctx.beginPath();ctx.arc(b.x,b.y,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='14px sans-serif';ctx.fillText(b.emoji,b.x-8,b.y+5);ctx.fillStyle='#9fb4cc';ctx.font='10px sans-serif';ctx.fillText(b.label,b.x-12,b.y-18);});
+    }
+    draw();
+
+    c.addEventListener('click',e=>{
+      if(!tool)return;
+      const rect=c.getBoundingClientRect();
+      const x=(e.clientX-rect.left)*(c.width/rect.width);
+      const y=(e.clientY-rect.top)*(c.height/rect.height);
+      const isSafe=safeZones.some(z=>x>z.x&&x<z.x+z.w&&y>z.y&&y<z.y+z.h);
+      const isDanger=dangerZones.some(z=>x>z.x&&x<z.x+z.w&&y>z.y&&y<z.y+z.h);
+      buildings.push({x,y,color:isDanger?'#ef4444':isSafe?'#34d399':'#f59e0b',emoji:tool.emoji,label:tool.label});
+      draw();
+      const fb=document.getElementById('day2-feedback');
+      fb.innerHTML=isDanger?`⚠️ <strong>${tool.label}</strong> 建在了危险区！洪水中可能被淹没，请重新选择选址。`:
+        isSafe?`✅ <strong>${tool.label}</strong> 在安全高地上，选址合理！`:
+        `🟡 <strong>${tool.label}</strong> 位置一般，可能需要额外的防洪措施。`;
+    });
+
+    document.getElementById('place-hospital')?.addEventListener('click',()=>{tool={emoji:'🏥',label:'医院'};document.querySelectorAll('#place-hospital,#place-school,#place-house').forEach(b=>b.classList.remove('selected'));document.getElementById('place-hospital').classList.add('selected');});
+    document.getElementById('place-school')?.addEventListener('click',()=>{tool={emoji:'🏫',label:'学校'};document.querySelectorAll('#place-hospital,#place-school,#place-house').forEach(b=>b.classList.remove('selected'));document.getElementById('place-school').classList.add('selected');});
+    document.getElementById('place-house')?.addEventListener('click',()=>{tool={emoji:'🏠',label:'住宅'};document.querySelectorAll('#place-hospital,#place-school,#place-house').forEach(b=>b.classList.remove('selected'));document.getElementById('place-house').classList.add('selected');});
+    document.getElementById('reset-day2')?.addEventListener('click',()=>{buildings.length=0;draw();document.getElementById('day2-feedback').textContent='👆 先选择建筑类型，再点击地图上你想放置的位置。';});
+  }
+
+  // ─── Canvas 2: Day 3 Rescue Route ───
+  initDay3Canvas();
+  function initDay3Canvas(){
+    const c=document.getElementById('day3-canvas');if(!c)return;
+    const ctx=c.getContext('2d');
+    let isAdding=false;
+    const waypoints=[{x:70,y:200}];
+    const obstacles=[{x:250,y:120,w:30,h:80},{x:380,y:280,w:50,h:50},{x:550,y:160,w:40,h:70},{x:200,y:340,w:60,h:30},{x:500,y:80,w:25,h:90},{x:640,y:300,w:45,h:60}];
+    const target={x:680,y:120};
+
+    function draw(){
+      ctx.clearRect(0,0,c.width,c.height);
+      ctx.fillStyle='#0b1628';ctx.fillRect(0,0,c.width,c.height);
+      // Water background
+      ctx.fillStyle='rgba(56,189,248,0.08)';ctx.fillRect(0,0,c.width,c.height);
+      // Obstacles
+      obstacles.forEach(o=>{ctx.fillStyle='rgba(239,68,68,0.25)';ctx.fillRect(o.x,o.y,o.w,o.h);ctx.strokeStyle='#ef4444';ctx.lineWidth=1.5;ctx.strokeRect(o.x,o.y,o.w,o.h);ctx.fillStyle='#ef4444';ctx.font='18px sans-serif';ctx.fillText('🪨',o.x+o.w/2-9,o.y+o.h/2+6);});
+      // Start point
+      ctx.fillStyle='#38bdf8';ctx.beginPath();ctx.arc(waypoints[0].x,waypoints[0].y,16,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#fff';ctx.font='20px sans-serif';ctx.fillText('🚤',waypoints[0].x-12,waypoints[0].y+7);
+      ctx.fillStyle='#9fb4cc';ctx.font='11px sans-serif';ctx.fillText('救援站',waypoints[0].x-12,waypoints[0].y-20);
+      // Target
+      ctx.fillStyle='#ef4444';ctx.beginPath();ctx.arc(target.x,target.y,14,0,Math.PI*2);ctx.strokeStyle='#ef4444';ctx.lineWidth=3;ctx.stroke();
+      ctx.fillStyle='#fff';ctx.font='18px sans-serif';ctx.fillText('🆘',target.x-12,target.y+7);
+      ctx.fillStyle='#9fb4cc';ctx.font='11px sans-serif';ctx.fillText('受困点',target.x-12,target.y-22);
+      // Waypoints
+      waypoints.forEach((wp,i)=>{if(i===0)return;ctx.fillStyle='#f59e0b';ctx.beginPath();ctx.arc(wp.x,wp.y,6,0,Math.PI*2);ctx.fill();ctx.fillStyle='#9fb4cc';ctx.font='10px sans-serif';ctx.fillText(''+i,wp.x+8,wp.y+4);});
+      // Route
+      if(waypoints.length>1){
+        ctx.strokeStyle='#34d399';ctx.lineWidth=3;ctx.setLineDash([]);ctx.beginPath();
+        ctx.moveTo(waypoints[0].x,waypoints[0].y);
+        for(let i=1;i<waypoints.length;i++)ctx.lineTo(waypoints[i].x,waypoints[i].y);
+        ctx.stroke();
+        // Arrow heads
+        for(let i=1;i<waypoints.length;i++){
+          const a=Math.atan2(waypoints[i].y-waypoints[i-1].y,waypoints[i].x-waypoints[i-1].x);
+          const mx=(waypoints[i].x+waypoints[i-1].x)/2,my=(waypoints[i].y+waypoints[i-1].y)/2;
+          ctx.fillStyle='#34d399';ctx.beginPath();ctx.moveTo(mx,my);ctx.lineTo(mx-8*Math.cos(a-Math.PI/6),my-8*Math.sin(a-Math.PI/6));ctx.lineTo(mx-8*Math.cos(a+Math.PI/6),my-8*Math.sin(a+Math.PI/6));ctx.closePath();ctx.fill();
+        }
+      }
+    }
+    draw();
+
+    c.addEventListener('click',e=>{
+      if(!isAdding)return;
+      const rect=c.getBoundingClientRect();
+      const x=(e.clientX-rect.left)*(c.width/rect.width);
+      const y=(e.clientY-rect.top)*(c.height/rect.height);
+      waypoints.push({x,y});draw();
+    });
+
+    document.getElementById('add-waypoint')?.addEventListener('click',function(){isAdding=!isAdding;this.classList.toggle('selected',isAdding);if(isAdding)document.getElementById('day3-feedback').textContent='👇 现在点击画布上的位置来添加航点。点「计算航线」看结果。';else document.getElementById('day3-feedback').textContent='已停止添加航点，点「计算航线」看结果。';});
+    document.getElementById('calc-route')?.addEventListener('click',()=>{
+      if(waypoints.length<2){document.getElementById('day3-feedback').textContent='⚠️ 请至少添加一个航点。';return;}
+      waypoints.push({x:target.x,y:target.y});
+      let hitsObstacle=false;
+      for(let i=1;i<waypoints.length;i++){
+        for(const o of obstacles){
+          const x1=waypoints[i-1].x,y1=waypoints[i-1].y,x2=waypoints[i].x,y2=waypoints[i].y;
+          if((x1>o.x&&x1<o.x+o.w&&y1>o.y&&y1<o.y+o.h)||(x2>o.x&&x2<o.x+o.w&&y2>o.y&&y2<o.y+o.h)){hitsObstacle=true;break;}
+        }
+      }
+      waypoints.pop();
+      const dist=waypoints.reduce((s,wp,i)=>i===0?s:s+Math.hypot(waypoints[i-1].x-wp.x,waypoints[i-1].y-wp.y),0);
+      const time=Math.round(dist/15);
+      draw();
+      const fb=document.getElementById('day3-feedback');
+      fb.innerHTML=hitsObstacle?`⚠️ 航线经过障碍物区域！请重新规划路径。`:`✅ 航线安全！约 <strong>${Math.round(dist/10)}米</strong>，预计 <strong>${time}分钟</strong> 到达。`;
+    });
+    document.getElementById('reset-day3')?.addEventListener('click',()=>{waypoints.length=1;waypoints[0]={x:70,y:200};draw();isAdding=false;document.getElementById('add-waypoint')?.classList.remove('selected');document.getElementById('day3-feedback').textContent='👆 点击「添加路径点」后在画布上点击设置航点，再点「计算航线」看结果。';});
+  }
+
+  // ─── Canvas 3: Day 4 Community Planner ───
+  initDay4Canvas();
+  function initDay4Canvas(){
+    const c=document.getElementById('day4-canvas');if(!c)return;
+    const ctx=c.getContext('2d');
+    let tool=null;
+    const items=[];
+    const safeZones=[{x:30,y:20,w:320,h:120},{x:410,y:20,w:320,h:120},{x:30,y:280,w:320,h:120},{x:410,y:280,w:320,h:120}];
+    const dangerZones=[{x:150,y:160,w:460,h:100}];
+
+    function draw(){
+      ctx.clearRect(0,0,c.width,c.height);
+      // Background
+      ctx.fillStyle='#0b1628';ctx.fillRect(0,0,c.width,c.height);
+      // Safe zones
+      safeZones.forEach(z=>{ctx.fillStyle='rgba(52,211,153,0.04)';ctx.fillRect(z.x,z.y,z.w,z.h);ctx.strokeStyle='rgba(52,211,153,0.15)';ctx.setLineDash([4,4]);ctx.strokeRect(z.x,z.y,z.w,z.h);ctx.setLineDash([]);});
+      // Danger zone (river)
+      ctx.fillStyle='rgba(56,189,248,0.15)';ctx.fillRect(dangerZones[0].x,dangerZones[0].y,dangerZones[0].w,dangerZones[0].h);
+      ctx.fillStyle='#38bdf8';ctx.font='12px sans-serif';ctx.fillText('🌊 河流（危险区）',320,210);
+      // Items
+      items.forEach(it=>{ctx.fillStyle=it.color;ctx.beginPath();if(it.type==='shelter'){ctx.fillRect(it.x-18,it.y-14,36,28);}else{ctx.arc(it.x,it.y,14,0,Math.PI*2);ctx.fill();}ctx.fillStyle='#fff';ctx.font='13px sans-serif';ctx.textAlign='center';ctx.fillText(it.emoji,it.x,it.y+4);ctx.font='9px sans-serif';ctx.fillText(it.label,it.x,it.y-18);ctx.textAlign='start';});
+    }
+    draw();
+
+    function isInZone(x,y,zones){return zones.some(z=>x>z.x&&x<z.x+z.w&&y>z.y&&y<z.y+z.h);}
+
+    c.addEventListener('click',e=>{
+      if(!tool)return;
+      const rect=c.getBoundingClientRect();
+      const x=(e.clientX-rect.left)*(c.width/rect.width);
+      const y=(e.clientY-rect.top)*(c.height/rect.height);
+      const safe=isInZone(x,y,safeZones);
+      const danger=isInZone(x,y,dangerZones);
+      items.push({x,y,type:tool.type,emoji:tool.emoji,label:tool.label,color:danger?'#ef4444':safe?'#34d399':'#f59e0b',zone:danger?'danger':safe?'safe':'neutral'});
+      draw();
+    });
+
+    document.getElementById('tool-hospital')?.addEventListener('click',function(){tool={type:'hospital',emoji:'🏥',label:'医院'};highlightTool(this);});
+    document.getElementById('tool-school')?.addEventListener('click',function(){tool={type:'school',emoji:'🏫',label:'学校'};highlightTool(this);});
+    document.getElementById('tool-shelter')?.addEventListener('click',function(){tool={type:'shelter',emoji:'🏕️',label:'避难所'};highlightTool(this);});
+    document.getElementById('tool-dock')?.addEventListener('click',function(){tool={type:'dock',emoji:'🚤',label:'码头'};highlightTool(this);});
+    function highlightTool(el){document.querySelectorAll('#tool-hospital,#tool-school,#tool-shelter,#tool-dock').forEach(b=>b.classList.remove('selected'));el.classList.add('selected');}
+
+    document.getElementById('eval-safety')?.addEventListener('click',()=>{
+      const d=items.filter(it=>it.zone==='danger').length;
+      const s=items.filter(it=>it.zone==='safe').length;
+      const n=items.filter(it=>it.zone==='neutral').length;
+      const fb=document.getElementById('day4-feedback');
+      if(items.length===0){fb.innerHTML='⚠️ 请先在地图上放置建筑和设施。';return;}
+      let html='📊 <strong>安全评估结果：</strong><br>';
+      html+=`✅ 安全区域：${s} 个 | 🟡 过渡区域：${n} 个 | ❌ 危险区域：${d} 个<br>`;
+      if(d===0&&s>=items.length*0.6)html+='🏆 <strong>评分：优秀！</strong> 你的社区规划非常安全。';
+      else if(d<=1)html+='👍 <strong>评分：良好。</strong> 大部分建筑位置合理，还有改进空间。';
+      else html+='⚠️ <strong>评分：需改进。</strong> 有建筑在危险区域，请重新规划。';
+      fb.innerHTML=html;
+    });
+    document.getElementById('reset-day4')?.addEventListener('click',()=>{items.length=0;draw();document.getElementById('day4-feedback').textContent='👆 选择一个工具，然后在画布上点击放置。放完后点「评估安全性」查看结果。';});
+  }
+
+  // ─── Init Slide Controller ───
+  buildSidenav();updateUI();
+  document.body.classList.add('toolbar-visible');
+  setTimeout(()=>{if(!isPlayMode)document.body.classList.remove('toolbar-visible');},3000);
+})();
+</script>
+
+<!-- External scripts removed for standalone version -->
+</body>
+</html>
